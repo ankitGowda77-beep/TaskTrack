@@ -1,0 +1,20 @@
+
+package com.tasktrack.tasktrack.config;
+
+import io.swagger.v3.oas.models.OpenAPI;
+import io.swagger.v3.oas.models.info.Info;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+
+@Configuration
+public class OpenAPIConfig {
+
+    @Bean
+    public OpenAPI taskTrackOpenAPI() {
+        return new OpenAPI()
+                .info(new Info()
+                        .title("TaskTrack API")
+                        .description("REST API for managing tasks using Spring Boot and MySQL.")
+                        .version("1.0.0"));
+    }
+}
