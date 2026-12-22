@@ -30,11 +30,11 @@ public class Task {
     @Schema(description = "Detailed task description", example = "Build REST APIs using Spring Boot")
     private String description;
 
-    @Column(columnDefinition = "ENUM('Pending','In Progress','Completed')")
+    @Column(length = 20)
     @Schema(description = "Current task status", example = "Pending", allowableValues = {"Pending", "In Progress", "Completed"})
     private String status = "Pending";
 
-    @Column(columnDefinition = "ENUM('Low','Medium','High')")
+    @Column(length = 20)
     @Schema(description = "Task priority level", example = "High", allowableValues = {"Low", "Medium", "High"})
     private String priority = "Medium";
 
