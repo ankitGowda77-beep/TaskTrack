@@ -1,120 +1,166 @@
-
 # TaskTrack – Task Management REST API
 
-TaskTrack is a RESTful Task Management API built using Java and Spring Boot. It allows users to create, retrieve, update, delete, and manage tasks with MySQL database integration.
+A RESTful Task Management API built using Java and Spring Boot. TaskTrack provides APIs to create, retrieve, update, manage task statuses, and delete tasks, with PostgreSQL database integration.
 
-## Tech Stack
+## 🚀 Live Deployment
 
-- Java 21
-- Spring Boot
-- Spring Data JPA
-- Hibernate
-- MySQL
-- Maven
-- JUnit 5
-- Mockito
-- MockMvc
-- Swagger / OpenAPI
-- Spring Boot Actuator
+- **Live API:** https://tasktrack-api-43a4.onrender.com
+- **Swagger API Documentation:** https://tasktrack-api-43a4.onrender.com/swagger-ui/index.html
+- **Health Check:** https://tasktrack-api-43a4.onrender.com/actuator/health
 
-## Features
+## 🛠️ Tech Stack
 
-- Complete CRUD operations for tasks.
-- Update task status using PATCH.
-- Input validation for task titles.
-- Validation of task status and priority.
-- Centralized exception handling.
-- MySQL database integration using Spring Data JPA.
-- Automatic creation and update timestamps.
-- Interactive API documentation using Swagger UI.
-- Application health monitoring using Spring Boot Actuator.
-- Unit and controller testing.
+- **Language:** Java 21
+- **Framework:** Spring Boot
+- **ORM:** Spring Data JPA, Hibernate
+- **Database:** PostgreSQL (Neon)
+- **Testing:** JUnit 5, Mockito, H2
+- **API Documentation:** Swagger / OpenAPI
+- **Build Tool:** Maven
+- **Deployment:** Render
+- **Version Control:** Git and GitHub
 
-## Task Properties
+## ✨ Features
 
-| Field | Description |
-|---|---|
-| id | Unique task ID |
-| title | Task title |
-| description | Task details |
-| status | Pending, In Progress, Completed |
-| priority | Low, Medium, High |
-| dueDate | Task deadline |
-| createdAt | Creation timestamp |
-| updatedAt | Last update timestamp |
+- Create new tasks.
+- Retrieve all tasks.
+- Retrieve individual tasks by ID.
+- Update existing task details.
+- Update task status independently.
+- Delete tasks.
+- Input validation using Jakarta Validation.
+- Global exception handling.
+- Automatic creation and updating of timestamps.
+- PostgreSQL database integration.
+- API documentation using Swagger UI.
+- Health monitoring using Spring Boot Actuator.
 
-## REST API Endpoints
+## 📡 REST API Endpoints
+
+Base URL:
+
+`https://tasktrack-api-43a4.onrender.com`
 
 | Method | Endpoint | Description |
 |---|---|---|
-| POST | `/api/tasks` | Create a task |
+| POST | `/api/tasks` | Create a new task |
 | GET | `/api/tasks` | Retrieve all tasks |
 | GET | `/api/tasks/{id}` | Retrieve task by ID |
-| PUT | `/api/tasks/{id}` | Update a task |
+| PUT | `/api/tasks/{id}` | Update task details |
 | PATCH | `/api/tasks/{id}/status` | Update task status |
 | DELETE | `/api/tasks/{id}` | Delete a task |
 
-## Swagger Documentation
+## 📝 Sample Request
 
-After starting the application, access:
+### Create Task – POST `/api/tasks`
 
-`http://localhost:8080/swagger-ui/index.html`
+```json
+{
+  "title": "Learn Spring Boot",
+  "description": "Build REST APIs using Spring Boot",
+  "status": "Pending",
+  "priority": "High",
+  "dueDate": "2026-12-28"
+}
+```
 
-## Actuator Monitoring
+### Update Task Status – PATCH `/api/tasks/{id}/status`
 
-Health endpoint:
+```json
+{
+  "status": "Completed"
+}
+```
 
-`http://localhost:8080/actuator/health`
+### Supported Values
 
-Application information:
+- **Status:** Pending, In Progress, Completed
+- **Priority:** Low, Medium, High
 
-`http://localhost:8080/actuator/info`
+## 🏗️ Project Architecture
 
-## Run Locally
+The application follows a layered architecture:
+
+- **Controller Layer:** Handles HTTP requests and API responses.
+- **Service Layer:** Contains business logic.
+- **Repository Layer:** Handles database operations using Spring Data JPA.
+- **Entity Layer:** Defines task data and database mapping.
+- **Exception Layer:** Handles validation errors and application exceptions.
+
+## 🧪 Testing
+
+- 17 automated tests passed locally.
+- Tested all six REST API operations on the live Render deployment.
+- Verified successful PostgreSQL connectivity.
+- Tested API endpoints using Swagger UI.
+- Verified application health through Spring Boot Actuator.
+
+### Live API Test Results
+
+| Operation | HTTP Response | Result |
+|---|---:|---|
+| Create Task | 201 | Passed |
+| Get All Tasks | 200 | Passed |
+| Get Task by ID | 200 | Passed |
+| Update Task | 200 | Passed |
+| Update Task Status | 200 | Passed |
+| Delete Task | 204 | Passed |
+
+## ⚙️ Run Locally
 
 ### 1. Clone the repository
 
 ```bash
 git clone https://github.com/ankitGowda77-beep/TaskTrack.git
+```
+
+### 2. Navigate to the project
+
+```bash
 cd TaskTrack
 ```
 
-### 2. Configure MySQL
+### 3. Configure environment variables
 
-Create a MySQL database:
+Configure the following environment variables for your PostgreSQL database:
 
-```sql
-CREATE DATABASE tasktrack_db;
+```text
+DB_URL=jdbc:postgresql://localhost:5432/tasktrack_db
+DB_USERNAME=your_database_username
+DB_PASSWORD=your_database_password
 ```
 
-### 3. Set database password
+Use your own database credentials. Never commit passwords or secrets to GitHub.
 
-In Windows PowerShell:
+### 4. Run the application
 
-```powershell
-$env:DB_PASSWORD="YOUR_MYSQL_PASSWORD"
-```
-
-### 4. Start the application
+On Windows:
 
 ```powershell
 .\mvnw.cmd spring-boot:run
 ```
 
-Application runs at:
+The application runs at:
 
 `http://localhost:8080`
 
-## Run Tests
+### 5. Access Swagger UI
 
-```powershell
-.\mvnw.cmd clean test
-```
+`http://localhost:8080/swagger-ui/index.html`
 
-The project currently includes 17 passing automated tests covering service logic, controller endpoints, and application context.
+## ☁️ Deployment
 
-## Author
+The application is deployed on Render and uses Neon PostgreSQL as its cloud database.
+
+Environment variables are configured securely in the Render dashboard.
+
+## 👨‍💻 Author
 
 **Ankith Gowda H J**
 
-GitHub: [ankitGowda77-beep](https://github.com/ankitGowda77-beep)
+- **GitHub:** https://github.com/ankitGowda77-beep
+- **Portfolio:** https://ankitgowda77-beep.github.io/
+
+---
+
+⭐ If you find this project useful, feel free to explore the repository and its API documentation.
